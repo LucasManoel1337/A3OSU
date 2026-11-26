@@ -1,4 +1,17 @@
-import { Component, OnInit, HostListener, Inject, PLATFORM_ID, NgZone, ChangeDetectorRef, DestroyRef } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  HostListener,
+  Inject,
+  PLATFORM_ID,
+  NgZone,
+  ChangeDetectorRef,
+  DestroyRef,
+  ElementRef,
+  EventEmitter,
+  Input,
+  Output
+} from '@angular/core';
 import { isPlatformBrowser, CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { catchError, finalize, from, of, switchMap } from 'rxjs';
@@ -16,12 +29,13 @@ import { LoadingService } from '../../core/services/loading.service';
   styleUrl: './header.component.css'
 })
 export class HeaderComponent implements OnInit {
-
   username = 'Jogador';
   userId!: number;
   isVerificado = false;
   isFounder = false;
   menuAberto = false;
+  @Input() sidebarOpen = false;
+  @Output() navigationToggle = new EventEmitter<void>();
   avatarPreview = '';
   avatarLoading = true;
 
@@ -35,6 +49,7 @@ export class HeaderComponent implements OnInit {
     private ngZone: NgZone,
     private cdr: ChangeDetectorRef,
     private destroyRef: DestroyRef,
+    private elementRef: ElementRef<HTMLElement>,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
@@ -100,12 +115,26 @@ export class HeaderComponent implements OnInit {
     this.menuAberto = !this.menuAberto;
   }
 
-  @HostListener('document:click')
+  toggleNavigation(): void {
+    this.menuAberto = false;
+    this.navigationToggle.emit();
+  }
+
   fecharMenu(): void {
     this.menuAberto = false;
   }
 
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    if (!this.menuAberto) return;
+    const target = event.target as Node | null;
+    if (target && !this.elementRef.nativeElement.contains(target)) {
+      this.menuAberto = false;
+    }
+  }
+
   sair(): void {
+    this.menuAberto = false;
     this.authService.logout();
     this.router.navigate(['/login']);
   }

@@ -1,8 +1,11 @@
 <div class="app-layout">
-  <app-sidebar></app-sidebar>
+  <app-sidebar #sidebar></app-sidebar>
 
   <div class="main-wrapper">
-    <app-header></app-header>
+    <app-header
+      [sidebarOpen]="sidebar.isOpen"
+      (navigationToggle)="sidebar.toggleMenu()"
+    ></app-header>
     
     <main class="content-area">
         <router-outlet></router-outlet> 

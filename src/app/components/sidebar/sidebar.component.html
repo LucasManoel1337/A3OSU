@@ -1,4 +1,12 @@
-<aside class="sidebar">
+<button
+  *ngIf="isOpen"
+  class="sidebar-backdrop"
+  type="button"
+  aria-label="Fechar menu de navegação"
+  (click)="fecharMenu()"
+></button>
+
+<aside id="main-navigation" class="sidebar" [class.mobile-open]="isOpen">
   <div class="brand-container">
     <div class="osu-logo">
       <span>osu!</span>
@@ -6,20 +14,20 @@
     <h2 class="brand-text">tournament</h2>
   </div>
 
-  <nav class="nav-links">
-    <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+  <nav class="nav-links" aria-label="Navegação principal">
+    <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="fecharMenu()">
       <span class="icon">🏠</span> Início
     </a>
 
-    <a routerLink="/torneios" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+    <a routerLink="/torneios" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="fecharMenu()">
       <span class="icon">🏆</span> Torneios
     </a>
 
-    <a routerLink="/criar-torneio" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+    <a routerLink="/criar-torneio" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="fecharMenu()">
       <span class="icon">📋</span> Criar Torneio
     </a>
 
-    <a routerLink="/pesquisar-perfil" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+    <a routerLink="/pesquisar-perfil" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="fecharMenu()">
       <span class="icon">🔍</span> Pesquisar Perfil
     </a>
   </nav>

@@ -1,6 +1,20 @@
 <header class="glass-header">
-  <div class="header-title">
-  </div>
+  <button
+    class="menu-toggle"
+    type="button"
+    [attr.aria-expanded]="sidebarOpen"
+    aria-controls="main-navigation"
+    [attr.aria-label]="sidebarOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'"
+    (click)="toggleNavigation()"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <line x1="4" y1="6" x2="20" y2="6"></line>
+      <line x1="4" y1="12" x2="20" y2="12"></line>
+      <line x1="4" y1="18" x2="20" y2="18"></line>
+    </svg>
+  </button>
+
+  <div class="header-title"></div>
 
   <div class="user-profile">
     <div class="user-info">
@@ -18,24 +32,10 @@
     </div>
 
     <div class="avatar-container">
-      <button
-        class="menu-toggle"
-        type="button"
-        [attr.aria-expanded]="menuAberto"
-        aria-controls="header-user-menu"
-        [attr.aria-label]="menuAberto ? 'Fechar menu' : 'Abrir menu'"
-        (click)="toggleMenu($event)"
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <line x1="4" y1="6" x2="20" y2="6"></line>
-          <line x1="4" y1="12" x2="20" y2="12"></line>
-          <line x1="4" y1="18" x2="20" y2="18"></line>
-        </svg>
-      </button>
-
       <div *ngIf="avatarLoading" class="avatar avatar-loading" role="status" aria-label="Carregando foto do usuário">
         <span class="avatar-spinner" aria-hidden="true"></span>
       </div>
+
       <img
         *ngIf="!avatarLoading"
         [src]="avatarSrc"
@@ -45,16 +45,16 @@
       >
 
       <div id="header-user-menu" class="dropdown-menu" *ngIf="menuAberto" (click)="$event.stopPropagation()">
-        <a routerLink="/perfil" (click)="menuAberto = false">
+        <a routerLink="/perfil" (click)="fecharMenu()">
           <span class="menu-icon">👤</span> Meu Perfil
         </a>
-        <a [routerLink]="['/meus-torneios', userId]" (click)="menuAberto = false">
+        <a [routerLink]="userId ? ['/meus-torneios', userId] : '/meus-torneios'" (click)="fecharMenu()">
           <span class="menu-icon">🏆</span> Meus torneios
         </a>
-        <a routerLink="/config" (click)="menuAberto = false">
+        <a routerLink="/config" (click)="fecharMenu()">
           <span class="menu-icon">⚙️</span> Configurações
         </a>
-        <a *ngIf="isFounder" routerLink="/moderacao" (click)="menuAberto = false">
+        <a *ngIf="isFounder" routerLink="/moderacao" (click)="fecharMenu()">
           <span class="menu-icon">🛡️</span> Moderação
         </a>
       </div>
@@ -62,7 +62,7 @@
 
     <div class="divider"></div>
 
-    <button class="btn-icon" (click)="sair()" title="Sair do sistema">
+    <button class="btn-icon" type="button" (click)="sair()" title="Sair do sistema">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
         <polyline points="16 17 21 12 16 7"></polyline>

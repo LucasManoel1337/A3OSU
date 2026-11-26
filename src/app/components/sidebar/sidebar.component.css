@@ -1,3 +1,9 @@
+:host {
+  display: block;
+  flex: 0 0 auto;
+  height: 100%;
+}
+
 .sidebar {
   width: 260px;
   background-color: #111111;
@@ -139,4 +145,52 @@
   font-size: 0.75rem;
   font-family: monospace; /* Fonte com estilo de terminal */
   letter-spacing: 0.5px;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  :host {
+    width: 0;
+    height: 0;
+    flex-basis: 0;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 66px;
+    bottom: 0;
+    left: 0;
+    width: min(260px, 85vw);
+    height: auto;
+    min-height: 0;
+    transform: translateX(-100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.25s ease, visibility 0.25s ease;
+    z-index: 40;
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 66px 0 0;
+    width: 100%;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.6);
+    border: 0;
+    z-index: 30;
+  }
+
+  .brand-container {
+    padding-top: 28px;
+  }
 }
