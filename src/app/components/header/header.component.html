@@ -18,6 +18,21 @@
     </div>
 
     <div class="avatar-container">
+      <button
+        class="menu-toggle"
+        type="button"
+        [attr.aria-expanded]="menuAberto"
+        aria-controls="header-user-menu"
+        [attr.aria-label]="menuAberto ? 'Fechar menu' : 'Abrir menu'"
+        (click)="toggleMenu($event)"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="18" x2="20" y2="18"></line>
+        </svg>
+      </button>
+
       <div *ngIf="avatarLoading" class="avatar avatar-loading" role="status" aria-label="Carregando foto do usuário">
         <span class="avatar-spinner" aria-hidden="true"></span>
       </div>
@@ -29,7 +44,7 @@
         (click)="toggleMenu($event)"
       >
 
-      <div class="dropdown-menu" *ngIf="menuAberto" (click)="$event.stopPropagation()">
+      <div id="header-user-menu" class="dropdown-menu" *ngIf="menuAberto" (click)="$event.stopPropagation()">
         <a routerLink="/perfil" (click)="menuAberto = false">
           <span class="menu-icon">👤</span> Meu Perfil
         </a>

@@ -118,6 +118,32 @@
   align-items: center;
 }
 
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  color: #ffffff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.menu-toggle svg {
+  width: 22px;
+  height: 22px;
+}
+
+.menu-toggle:hover,
+.menu-toggle:focus-visible {
+  background-color: rgba(255, 102, 170, 0.1);
+  border-color: rgba(255, 102, 170, 0.5);
+}
+
 /* Menu Flutuante */
 .dropdown-menu {
   position: absolute;
@@ -238,6 +264,15 @@
     border-radius: 10px;
   }
 
+  .avatar-container .avatar {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex-shrink: 0;
+  }
+
   .divider {
     height: 24px;
     margin: 0 2px;
@@ -283,6 +318,11 @@
   .avatar {
     width: 34px;
     height: 34px;
+  }
+
+  .menu-toggle {
+    width: 36px;
+    height: 36px;
   }
 
   .btn-icon {
