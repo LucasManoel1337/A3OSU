@@ -20,6 +20,8 @@
     Esqueci minha senha
   </button>
 
+  <p class="switch-page">Ainda não tem conta? <a routerLink="/cadastro">Cadastre-se</a></p>
+
   <div class="render-notice">
     <p>
       ℹ️ <strong>Projeto Acadêmico:</strong> Nosso backend está hospedado no plano gratuito do Render. Caso o servidor
@@ -27,7 +29,6 @@
     </p>
   </div>
 
-  <p class="switch-page">Ainda não tem conta? <a routerLink="/cadastro">Cadastre-se</a></p>
   } @else if (modo() === 'esqueci-senha') {
   <h2>Recuperar senha</h2>
   <p>Informe seu email para receber as instruções de recuperação.</p>
@@ -94,4 +95,11 @@
     {{ mensagem() }}
   </p>
   }
+
+  <app-backend-status></app-backend-status>
+
+  <div class="sidebar-footer">
+    <p>v1.1.1</p>
+    <p>© 2026 osu! Tournament</p>
+  </div>
 </div>

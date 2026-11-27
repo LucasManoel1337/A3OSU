@@ -1,0 +1,30 @@
+.backend-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #ccc;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.backend-status.online {
+  color: #8fe3a1;
+}
+
+.backend-status.suspended {
+  color: #ffd27f;
+}
+
+.status-indicator {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+  background-color: currentColor;
+}

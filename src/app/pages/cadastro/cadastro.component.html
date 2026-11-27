@@ -58,6 +58,9 @@
     </form>
 
     <p class="switch-page">Já tem uma conta? <a routerLink="/login">Faça Login</a></p>
+
+    <app-backend-status></app-backend-status>
+
   } @else if (etapa() === 'verificacao') {
     <h2>Confirme seu email</h2>
     <p>Enviamos um código para <strong>{{ email }}</strong>. O código expira em 10 minutos.</p>
@@ -95,4 +98,9 @@
       {{ mensagem() }}
     </p>
   }
+
+  <div class="sidebar-footer">
+    <p>v1.1.1</p>
+    <p>© 2026 osu! Tournament</p>
+  </div>
 </div>

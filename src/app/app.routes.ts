@@ -15,6 +15,7 @@ import { MeusTorneiosComponent } from './pages/meus-torneios/meus-torneios.compo
 import { TorneioGerenciarComponent } from './pages/torneio-gerenciar/torneio-gerenciar.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
 import { ModeracaoComponent } from './pages/moderacao/moderacao.component';
+import { SuporteComponent } from './pages/suporte/suporte.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -36,7 +37,8 @@ export const routes: Routes = [
       { path: 'pegadinha', component: PegadinhaComponent },
       { path: 'torneios/:id', component: TorneioDetalheComponent },
       { path: 'meus-torneios/:idUsuario', component: MeusTorneiosComponent },
-      { path: 'torneios/gerenciar/:id', component: TorneioGerenciarComponent }
+      { path: 'torneios/gerenciar/:id', component: TorneioGerenciarComponent },
+      { path: 'suporte', component: SuporteComponent}
     ]
   },
 

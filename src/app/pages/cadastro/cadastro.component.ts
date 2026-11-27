@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { AuthService, mensagemErroAuth, senhaValida } from '../../core/services/auth.service';
 import { CustomInputComponent } from '../../components/custom-input/custom-input.component';
 import { CustomSelectComponent, SelectOption } from '../../components/custom-select/custom-select.component';
+import { BackendStatusComponent } from '../../components/backend-status/backend-status.component';
 
 @Component({
   selector: 'app-cadastro',
@@ -14,7 +15,8 @@ import { CustomSelectComponent, SelectOption } from '../../components/custom-sel
     FormsModule,
     CommonModule,
     CustomInputComponent,
-    CustomSelectComponent
+    CustomSelectComponent,
+    BackendStatusComponent
   ],
   templateUrl: './cadastro.component.html',
   styleUrl: './cadastro.component.css',

@@ -13,6 +13,10 @@ export interface AuthMessageResponse {
   message: string;
 }
 
+export interface BackendHealthResponse {
+  status: 'online';
+}
+
 export interface LoginRequest {
   email: string;
   password: string;
@@ -66,6 +70,10 @@ export class AuthService {
 
   cadastrar(dadosCadastro: CadastroRequest): Observable<AuthMessageResponse> {
     return this.http.post<AuthMessageResponse>(`${this.apiUrl}/cadastro`, dadosCadastro);
+  }
+
+  verificarBackend(): Observable<BackendHealthResponse> {
+    return this.http.get<BackendHealthResponse>('/api/health');
   }
 
   verificarEmail(email: string, code: string): Observable<AuthMessageResponse> {

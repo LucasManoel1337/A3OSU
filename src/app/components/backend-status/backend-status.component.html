@@ -1,0 +1,14 @@
+<div class="backend-status" [class.online]="status() === 'online'" [class.suspended]="status() === 'suspended'"
+  role="status" aria-live="polite">
+  @if (status() === 'online') {
+    <span class="status-indicator" aria-hidden="true"></span>
+    <strong>Backend Online</strong>
+  } @else if (status() === 'suspended') {
+    <span class="status-indicator" aria-hidden="true"></span>
+    <strong>Backend suspenso ou indisponível</strong>
+    <span>Aguardando resposta do servidor. O status será atualizado automaticamente.</span>
+  } @else {
+    <span class="status-indicator" aria-hidden="true"></span>
+    <span>Verificando disponibilidade do backend...</span>
+  }
+</div>

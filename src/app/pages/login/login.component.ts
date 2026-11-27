@@ -8,11 +8,12 @@ import { ModalService } from '../../core/services/modal.service';
 import { CustomInputComponent } from '../../components/custom-input/custom-input.component';
 import { parseActiveBan } from '../../core/models/user-punishment.model';
 import { PunishmentNoticeService } from '../../core/services/punishment-notice.service';
+import { BackendStatusComponent } from '../../components/backend-status/backend-status.component';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [RouterModule, FormsModule, CommonModule, CustomInputComponent],
+  imports: [RouterModule, FormsModule, CommonModule, CustomInputComponent, BackendStatusComponent],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush

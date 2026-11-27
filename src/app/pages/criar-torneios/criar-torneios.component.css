@@ -468,6 +468,7 @@
    ========================================= */
 .mod-search-input {
   width: 100%;
+  box-sizing: border-box;
   padding: 14px 16px 14px 45px !important;
   border-radius: 10px;
   background-color: #121212; /* Fundo escuro */
